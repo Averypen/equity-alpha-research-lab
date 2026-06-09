@@ -1,0 +1,44 @@
+run:
+  seed: 21
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  run_id_prefix: "equity_xgb_sweep_public_demo"
+  initial_capital: 100000
+
+universe:
+  tickers: ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF", "GGG", "HHH"]
+
+features:
+  feature_columns:
+    - momentum_21
+    - momentum_63
+    - volatility_21
+    - liquidity_rank
+    - reversal_5
+  label_horizon_days: 21
+  label_threshold: 0.02
+
+validation:
+  train_start_date: "2020-06-01"
+  train_end_date: "2021-12-31"
+  embargo_days: 10
+  test_start_date: "2022-01-15"
+  test_end_date: "2023-12-31"
+
+sweep:
+  param_grid:
+    max_depth: [2, 3]
+    learning_rate: [0.03, 0.08]
+    n_estimators: [40, 80]
+    subsample: [0.80]
+    colsample_bytree: [0.80]
+
+portfolio:
+  max_positions: 4
+  gross_exposure: 0.80
+  max_weight_per_name: 0.25
+  rebalance_frequency: "W-FRI"
+
+costs:
+  commission_bps: 2.5
+  slippage_bps: 5.0

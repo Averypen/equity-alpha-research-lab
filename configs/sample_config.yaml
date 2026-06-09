@@ -1,0 +1,23 @@
+run:
+  seed: 21
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  run_id_prefix: "equity_alpha_public_demo"
+  initial_capital: 100000
+
+universe:
+  tickers: ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF", "GGG", "HHH"]
+
+portfolio:
+  max_positions: 4
+  gross_exposure: 0.80
+  max_weight_per_name: 0.25
+  rebalance_frequency: "W-FRI"
+
+costs:
+  commission_bps: 2.5
+  slippage_bps: 5.0
+
+validation:
+  train_end_date: "2021-12-31"
+  test_start_date: "2022-01-01"
